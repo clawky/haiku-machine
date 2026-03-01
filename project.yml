@@ -1,0 +1,28 @@
+name: HaikuMachine
+options:
+  bundleIdPrefix: nl.stemmy
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    PRODUCT_NAME: HaikuMachine
+    SWIFT_VERSION: "5.9"
+
+targets:
+  HaikuMachine:
+    type: application
+    platform: macOS
+    sources:
+      - path: HaikuMachine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: nl.stemmy.haikumachine
+        INFOPLIST_FILE: HaikuMachine/Info.plist
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+    entitlements:
+      path: HaikuMachine/HaikuMachine.entitlements
+      properties:
+        com.apple.security.network.client: true
